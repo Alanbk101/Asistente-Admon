@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  /* Vibrant & Friendly Palette */
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); /* Indigo to Purple */
+  --secondary-gradient: linear-gradient(135deg, #f472b6 0%, #fb7185 100%); /* Pink to Rose */
+  --background-gradient: linear-gradient(to bottom right, #f3f4f6, #e5e7eb); /* Soft Gray/White */
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@theme inline {
+  --color-primary-start: #6366f1;
+  --color-primary-end: #a855f7;
+}
+
+body {
+  background: var(--background-gradient);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1.5rem; /* Large rounded corners for friendliness */
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.75rem 1.5rem;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
